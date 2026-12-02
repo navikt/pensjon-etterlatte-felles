@@ -59,3 +59,16 @@ curl -X POST http://localhost:8082/api/v1/genpdf/omsendringer/oms_meldt_inn_endr
 ```
 
 For å sammenligne med gammel versjon kan ey-pdfgen kjøres samtidig på port 8081.
+
+## Tester for inntekt i utvidet OMS
+
+Typst-testen bruker samme inntektsfunksjon som PDF-malen og kan kjøres uten Docker:
+
+```sh
+typst compile --root . --font-path fonts --pdf-standard ua-1 tests/inntekt.typ /tmp/utvidet-oms-inntekt-test.pdf
+```
+
+Testen kontrollerer overskrifter og tekstinnhold med Typst-assertions. Den dekker
+begge inntektsår på nb/nn/en, eldre søknader uten `inntektNesteAar`, skjulte
+oppfølgingssvar, nullbeløp og fritekstsvar på 1000 tegn. Kompileringen lager også
+en PDF/UA-1 med begge år og lange svar. Testdataene i `data/` endres ikke under kjøring.

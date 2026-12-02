@@ -61,6 +61,22 @@
       "beskrivelse": { "spoersmaal": "Beskriv endringen", "svar": { "innhold": "Jeg reduserer arbeidstiden mens jeg studerer" } }
     }
   },
+  "inntektNesteAar": {
+    "arbeidsinntekt": { "spoersmaal": "Arbeidsinntekt og andre utbetalinger", "svar": { "innhold": "345000" } },
+    "naeringsinntekt": { "inntekt": { "spoersmaal": "Næringsinntekt", "svar": { "innhold": "12000" } } },
+    "afpInntekt": null,
+    "inntektFraUtland": { "spoersmaal": "Inntekter fra utland", "svar": { "innhold": "6000" } },
+    "andreInntekter": {
+      "valg": { "spoersmaal": "Kommer du til å ha andre inntekter?", "svar": { "verdi": "JA", "innhold": "Ja" } },
+      "inntekt": { "spoersmaal": "Sum andre inntekter", "svar": { "innhold": "4000" } },
+      "beskrivelse": { "spoersmaal": "Hva slags inntekter?", "svar": { "innhold": "Utleie neste år" } }
+    },
+    "noeSomKanPaavirkeInntekten": {
+      "valg": { "spoersmaal": "Er det noe du vet om i dag som kan påvirke inntekten din fremover?", "svar": { "verdi": "JA", "innhold": "Ja" } },
+      "grunnTilPaavirkelseAvInntekt": { "spoersmaal": "Hva er grunnen til at inntekten din endrer seg?", "svar": { "verdi": "ANNEN_GRUNN", "innhold": "Annen grunn" } },
+      "beskrivelse": { "spoersmaal": "Beskriv endringen", "svar": { "innhold": "Ny jobb neste år" } }
+    }
+  },
   "utbetalingsInformasjon": {
     "spoersmaal": "Ønsker du å motta utbetalingen på norsk eller utenlandsk bankkonto?",
     "svar": { "verdi": "NORSK", "innhold": "Norsk" },
