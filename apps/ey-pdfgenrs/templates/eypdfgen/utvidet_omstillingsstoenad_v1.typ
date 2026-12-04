@@ -1,4 +1,5 @@
 #import "/lib/ey.typ": *
+#import "/lib/utvidet-oms-inntekt.typ": inntektsseksjoner
 
 #let data = json("/data/eypdfgen/utvidet_omstillingsstoenad_v1.json")
 #let spraak = tekst(hent(data, "spraak"))
@@ -93,30 +94,5 @@
   ]
   #raddata(hent(aktivitet, "aktivitetsplan"))
 
-  #h2(velg("Income", "Inntekt", "Inntekt"))
-  #let inntekt = hent(data, "inntekt")
-  #raddata(hent(inntekt, "arbeidsinntekt"))
-  #let naering = hent(inntekt, "naeringsinntekt")
-  #raddata(hent(naering, "inntekt"))
-  #if har(hent(naering, "inntekt")) and tekst(hent(naering, "inntekt", "svar", "innhold")) != "0" [
-    #let jevn-inntekt = hent(naering, "erNaeringsinntektOpptjentJevnt")
-    #raddata(hent(jevn-inntekt, "valg"))
-    #if svarverdi(hent(jevn-inntekt, "valg")) == "NEI" [
-      #raddata(hent(jevn-inntekt, "beskrivelse"))
-    ]
-  ]
-  #raddata(hent(inntekt, "inntektFraUtland"))
-  #let andre = hent(inntekt, "andreInntekter")
-  #raddata(hent(andre, "valg"))
-  #if svarverdi(hent(andre, "valg")) == "JA" [
-    #for felt in ("inntekt", "beskrivelse") [#raddata(hent(andre, felt))]
-  ]
-  #let endring = hent(inntekt, "noeSomKanPaavirkeInntekten")
-  #raddata(hent(endring, "valg"))
-  #if svarverdi(hent(endring, "valg")) == "JA" [
-    #raddata(hent(endring, "grunnTilPaavirkelseAvInntekt"))
-    #if svarverdi(hent(endring, "grunnTilPaavirkelseAvInntekt")) == "ANNEN_GRUNN" [
-      #raddata(hent(endring, "beskrivelse"))
-    ]
-  ]
+  #inntektsseksjoner(data, spraak)
 ]
