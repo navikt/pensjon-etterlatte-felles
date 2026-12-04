@@ -12,7 +12,7 @@ rapidsandrivers-version = "2026071513121784113927"
 #NavFelles
 rapidAndRivers = { module = "com.github.navikt:rapids-and-rivers", version.ref = "rapidsandrivers-version" }
 brukernotifikasjonerKotlinBuilder = { module = "no.nav.tms.varsel:kotlin-builder", version = "2.1.1"}
-mockOauth2Server = { module = "no.nav.security:mock-oauth2-server", version = "6.1.4"}
+mockOauth2Server = { module = "no.nav.security:mock-oauth2-server", version = "7.0.2"}
 tjenestespesifikasjonerTilbakekreving = { module = "com.github.navikt.pensjon-etterlatte-tjenestespesifikasjoner:tilbakekreving-v1-tjenestespesifikasjon", version = "1.d27898d"}
 tjenestespesifikasjonerOppdragSimulering = { module = "com.github.navikt.pensjon-etterlatte-tjenestespesifikasjoner:nav-system-os-simuler-fp-service-tjenestespesifikasjon", version = "1.d27898d"}
 
@@ -52,7 +52,7 @@ logging-logstashLogbackEncoder = { module = "net.logstash.logback:logstash-logba
 micrometer-prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version = "1.16.5"}
 
 #MockK
-mockk = { module = "io.mockk:mockk", version = "1.14.11" }
+mockk = { module = "io.mockk:mockk", version = "1.14.12" }
 
 # Kotest
 test-navfelles-rapidsandriversktor = { module = "com.github.navikt.rapids-and-rivers:rapids-and-rivers-test", version.ref = "rapidsandrivers-version" }
