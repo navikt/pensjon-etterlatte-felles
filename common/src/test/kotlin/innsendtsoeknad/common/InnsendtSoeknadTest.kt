@@ -77,7 +77,7 @@ internal class InnsendtSoeknadTest {
 
         soeknad.type shouldBe SoeknadType.FORLENGET_OMSTILLINGSSTOENAD
         soeknad.type.behandlingsnummer shouldBe Behandlingsnummer.OMSTILLINGSSTOENAD
-        soeknad.template() shouldBe "utvidet_omstillingsstoenad_v1"
+        soeknad.template() shouldBe "forlenget_omstillingsstoenad_v1"
         soeknad.soeker.type shouldBe PersonType.GJENLEVENDE_UTVIDET_OMS
         soeknad.utbetalingsInformasjon shouldBe null
 
@@ -159,7 +159,7 @@ internal class InnsendtSoeknadTest {
         resultat.inntektNesteAar!!.andreInntekter!!.valg!!.svar.verdi shouldBe JaNeiVetIkke.JA
         resultat.inntektNesteAar!!.noeSomKanPaavirkeInntekten!!.grunnTilPaavirkelseAvInntekt!!.svar.verdi shouldBe
             EndringAvInntektGrunnType.ANNEN_GRUNN
-        resultat.template() shouldBe "utvidet_omstillingsstoenad_v1"
+        resultat.template() shouldBe "forlenget_omstillingsstoenad_v1"
     }
 
     @Test
@@ -181,7 +181,7 @@ internal class InnsendtSoeknadTest {
 
             val serialisert = mapper.writeValueAsString(original)
             serialisert shouldContain "\"type\":\"FORLENGET_OMSTILLINGSSTOENAD\""
-            serialisert shouldContain "\"template\":\"utvidet_omstillingsstoenad_v1\""
+            serialisert shouldContain "\"template\":\"forlenget_omstillingsstoenad_v1\""
 
             val request = mapper.readValue<SoeknadRequest>("""{"soeknader":[$serialisert]}""")
             request.soeknader.single() shouldBe original

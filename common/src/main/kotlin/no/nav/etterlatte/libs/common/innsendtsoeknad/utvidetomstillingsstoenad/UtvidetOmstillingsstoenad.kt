@@ -37,8 +37,6 @@ data class UtvidetOmstillingsstoenad(
 ) : InnsendtSoeknad {
     override val versjon = "1"
     override val type: SoeknadType = SoeknadType.FORLENGET_OMSTILLINGSSTOENAD
-
-    override fun template(): String = "utvidet_omstillingsstoenad_v$versjon"
 }
 
 data class SituasjonenDinIDag(

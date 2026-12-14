@@ -1,7 +1,7 @@
 #import "/lib/ey.typ": dokument, header, container
 #import "/lib/utvidet-oms-inntekt.typ": inntektsseksjoner
 
-#let grunnlag = json("/data/eypdfgen/utvidet_omstillingsstoenad_v1.json")
+#let grunnlag = json("/data/eypdfgen/forlenget_omstillingsstoenad_v1.json")
 
 // Henter tekstnodene fra innholdet uten å ta med stilverdier.
 #let tekster(verdi) = {

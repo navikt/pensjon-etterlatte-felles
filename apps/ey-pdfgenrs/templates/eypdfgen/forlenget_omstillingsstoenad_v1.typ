@@ -1,7 +1,7 @@
 #import "/lib/ey.typ": *
 #import "/lib/utvidet-oms-inntekt.typ": inntektsseksjoner
 
-#let data = json("/data/eypdfgen/utvidet_omstillingsstoenad_v1.json")
+#let data = json("/data/eypdfgen/forlenget_omstillingsstoenad_v1.json")
 #let spraak = tekst(hent(data, "spraak"))
 #let tittel = "Søknad om utvidet omstillingsstønad"
 #let velg(en, nn, nb) = if spraak == "en" { en } else if spraak == "nn" { nn } else { nb }
