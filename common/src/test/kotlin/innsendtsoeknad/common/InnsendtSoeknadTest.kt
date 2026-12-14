@@ -16,11 +16,11 @@ import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Person
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.PersonType
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadRequest
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadType
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.ForlengetOmstillingsstoenad
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.NySivilstandValg
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.TiltakOmfangType
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.UtdanningOgTiltakValg
 import no.nav.etterlatte.libs.common.innsendtsoeknad.omstillingsstoenad.Omstillingsstoenad
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.NySivilstandValg
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.TiltakOmfangType
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.UtdanningOgTiltakValg
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.UtvidetOmstillingsstoenad
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tools.jackson.module.kotlin.jacksonObjectMapper
@@ -153,7 +153,7 @@ internal class InnsendtSoeknadTest {
         val serialisert = mapper.writeValueAsString(soeknad)
         serialisert shouldContain "\"inntektNesteAar\""
         val request = mapper.readValue<SoeknadRequest>("""{"soeknader":[$serialisert]}""")
-        val resultat = request.soeknader.single().shouldBeInstanceOf<UtvidetOmstillingsstoenad>()
+        val resultat = request.soeknader.single().shouldBeInstanceOf<ForlengetOmstillingsstoenad>()
 
         resultat shouldBe soeknad
         resultat.inntekt.arbeidsinntekt!!.svar.innhold shouldBe "120000"
@@ -203,8 +203,8 @@ internal class InnsendtSoeknadTest {
         person.type shouldBe PersonType.GJENLEVENDE_FORLENGET_OMS
     }
 
-    private fun lesUtvidetOms(fil: String): UtvidetOmstillingsstoenad {
+    private fun lesUtvidetOms(fil: String): ForlengetOmstillingsstoenad {
         val json = javaClass.getResource(fil)!!.readText()
-        return mapper.readValue<InnsendtSoeknad>(json).shouldBeInstanceOf<UtvidetOmstillingsstoenad>()
+        return mapper.readValue<InnsendtSoeknad>(json).shouldBeInstanceOf<ForlengetOmstillingsstoenad>()
     }
 }

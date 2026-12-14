@@ -1,4 +1,4 @@
-package no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad
+package no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import no.nav.etterlatte.libs.common.innsendtsoeknad.BankkontoType
@@ -22,7 +22,7 @@ import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadType
 import java.time.LocalDateTime
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class UtvidetOmstillingsstoenad(
+data class ForlengetOmstillingsstoenad(
     override val imageTag: ImageTag,
     override val spraak: Spraak,
     override val innsender: Innsender,
@@ -47,14 +47,14 @@ enum class NySivilstandValg { NY_SAMBOER, GIFTET_PAA_NYTT, INGEN_AV_DELENE }
 
 data class UtdanningOgTiltak(
     val aktivitet: Opplysning<EnumSvar<UtdanningOgTiltakValg>>,
-    val utdanning: UtdanningUtvidetOMS? = null,
+    val utdanning: UtdanningForlengetOMS? = null,
     val arbeidsrettetTiltak: ArbeidsrettetTiltak? = null,
     val aktivitetsplan: Opplysning<EnumSvar<JaNeiVetIkke>>? = null,
 )
 
 enum class UtdanningOgTiltakValg { UTDANNING, ARBEIDSRETTET_TILTAK, INGEN }
 
-data class UtdanningUtvidetOMS(
+data class UtdanningForlengetOMS(
     val studiested: Opplysning<FritekstSvar>,
     val studie: Opplysning<FritekstSvar>,
     val startDato: Opplysning<DatoSvar>,
