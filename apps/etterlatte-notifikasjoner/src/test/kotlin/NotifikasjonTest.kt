@@ -63,7 +63,7 @@ internal class NotifikasjonTest {
                         "@fnr_soeker" to foedselsnummer,
                         "@skjema_info" to
                             mapOf(
-                                "type" to "UTVIDET_OMSTILLINGSSTOENAD",
+                                "type" to "FORLENGET_OMSTILLINGSSTOENAD",
                                 "innsender" to innsender
                             ),
                         "@lagret_soeknad_id" to 4

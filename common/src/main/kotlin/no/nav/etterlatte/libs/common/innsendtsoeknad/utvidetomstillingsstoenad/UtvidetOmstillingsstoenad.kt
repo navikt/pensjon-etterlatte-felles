@@ -36,7 +36,9 @@ data class UtvidetOmstillingsstoenad(
     val inntektNesteAar: ForventetInntektTilNesteAar? = null,
 ) : InnsendtSoeknad {
     override val versjon = "1"
-    override val type: SoeknadType = SoeknadType.UTVIDET_OMSTILLINGSSTOENAD
+    override val type: SoeknadType = SoeknadType.FORLENGET_OMSTILLINGSSTOENAD
+
+    override fun template(): String = "utvidet_omstillingsstoenad_v$versjon"
 }
 
 data class SituasjonenDinIDag(

@@ -75,7 +75,7 @@ internal class InnsendtSoeknadTest {
     fun `Deserialisering av utvidet omstillingsstoenad med utdanning`() {
         val soeknad = lesUtvidetOms("/soeknad/utvidet_omstillingsstoenad.json")
 
-        soeknad.type shouldBe SoeknadType.UTVIDET_OMSTILLINGSSTOENAD
+        soeknad.type shouldBe SoeknadType.FORLENGET_OMSTILLINGSSTOENAD
         soeknad.type.behandlingsnummer shouldBe Behandlingsnummer.OMSTILLINGSSTOENAD
         soeknad.template() shouldBe "utvidet_omstillingsstoenad_v1"
         soeknad.soeker.type shouldBe PersonType.GJENLEVENDE_UTVIDET_OMS
@@ -180,6 +180,7 @@ internal class InnsendtSoeknadTest {
             val original = lesUtvidetOms(fil)
 
             val serialisert = mapper.writeValueAsString(original)
+            serialisert shouldContain "\"type\":\"FORLENGET_OMSTILLINGSSTOENAD\""
             serialisert shouldContain "\"template\":\"utvidet_omstillingsstoenad_v1\""
 
             val request = mapper.readValue<SoeknadRequest>("""{"soeknader":[$serialisert]}""")

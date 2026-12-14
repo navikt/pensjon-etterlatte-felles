@@ -19,7 +19,7 @@ import java.time.LocalDateTime
 @JsonSubTypes(
     JsonSubTypes.Type(value = Barnepensjon::class, name = "BARNEPENSJON"),
     JsonSubTypes.Type(value = Omstillingsstoenad::class, name = "OMSTILLINGSSTOENAD"),
-    JsonSubTypes.Type(value = UtvidetOmstillingsstoenad::class, name = "UTVIDET_OMSTILLINGSSTOENAD"),
+    JsonSubTypes.Type(value = UtvidetOmstillingsstoenad::class, name = "FORLENGET_OMSTILLINGSSTOENAD"),
 )
 interface InnsendtSoeknad : PDFMal {
     val versjon: String
