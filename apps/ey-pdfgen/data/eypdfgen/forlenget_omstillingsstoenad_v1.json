@@ -16,7 +16,7 @@
     "foedselsnummer": { "spoersmaal": "Fødselsnummer", "svar": "24876696580" }
   },
   "soeker": {
-    "type": "GJENLEVENDE_UTVIDET_OMS",
+    "type": "GJENLEVENDE_FORLENGET_OMS",
     "fornavn": { "spoersmaal": "Fornavn", "svar": "KALD" },
     "etternavn": { "spoersmaal": "Etternavn", "svar": "FOLK" },
     "foedselsnummer": { "spoersmaal": "Fødselsnummer", "svar": "24876696580" }

@@ -11,7 +11,7 @@ import no.nav.etterlatte.libs.common.innsendtsoeknad.common.BetingetOpplysning
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.DatoSvar
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.EnumSvar
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.FritekstSvar
-import no.nav.etterlatte.libs.common.innsendtsoeknad.common.GjenlevendeUtvidetOMS
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.GjenlevendeForlengetOMS
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.ImageTag
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Innsender
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.InnsendtSoeknad
@@ -27,7 +27,7 @@ data class UtvidetOmstillingsstoenad(
     override val spraak: Spraak,
     override val innsender: Innsender,
     override val harSamtykket: Opplysning<Boolean>,
-    override val soeker: GjenlevendeUtvidetOMS,
+    override val soeker: GjenlevendeForlengetOMS,
     val situasjonenDinIDag: SituasjonenDinIDag,
     val utdanningOgTiltak: UtdanningOgTiltak,
     val inntekt: ForventetInntektIAar,

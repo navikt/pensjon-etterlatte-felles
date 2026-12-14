@@ -9,8 +9,10 @@ import no.nav.etterlatte.libs.common.innsendtsoeknad.ForventetInntektTilNesteAar
 import no.nav.etterlatte.libs.common.innsendtsoeknad.StudieformType
 import no.nav.etterlatte.libs.common.innsendtsoeknad.barnepensjon.Barnepensjon
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Behandlingsnummer
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.GjenlevendeForlengetOMS
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.InnsendtSoeknad
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.JaNeiVetIkke
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Person
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.PersonType
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadRequest
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadType
@@ -78,7 +80,7 @@ internal class InnsendtSoeknadTest {
         soeknad.type shouldBe SoeknadType.FORLENGET_OMSTILLINGSSTOENAD
         soeknad.type.behandlingsnummer shouldBe Behandlingsnummer.OMSTILLINGSSTOENAD
         soeknad.template() shouldBe "forlenget_omstillingsstoenad_v1"
-        soeknad.soeker.type shouldBe PersonType.GJENLEVENDE_UTVIDET_OMS
+        soeknad.soeker.type shouldBe PersonType.GJENLEVENDE_FORLENGET_OMS
         soeknad.utbetalingsInformasjon shouldBe null
 
         soeknad.situasjonenDinIDag.nySivilstand.svar.verdi shouldBe NySivilstandValg.INGEN_AV_DELENE
@@ -181,11 +183,24 @@ internal class InnsendtSoeknadTest {
 
             val serialisert = mapper.writeValueAsString(original)
             serialisert shouldContain "\"type\":\"FORLENGET_OMSTILLINGSSTOENAD\""
+            serialisert shouldContain "\"type\":\"GJENLEVENDE_FORLENGET_OMS\""
             serialisert shouldContain "\"template\":\"forlenget_omstillingsstoenad_v1\""
 
             val request = mapper.readValue<SoeknadRequest>("""{"soeknader":[$serialisert]}""")
             request.soeknader.single() shouldBe original
         }
+    }
+
+    @Test
+    fun `Soeker for forlenget OMS kan leses som Person`() {
+        val original = lesUtvidetOms("/soeknad/utvidet_omstillingsstoenad.json").soeker
+
+        val serialisert = mapper.writeValueAsString(original)
+        serialisert shouldContain "\"type\":\"GJENLEVENDE_FORLENGET_OMS\""
+
+        val person = mapper.readValue<Person>(serialisert).shouldBeInstanceOf<GjenlevendeForlengetOMS>()
+        person shouldBe original
+        person.type shouldBe PersonType.GJENLEVENDE_FORLENGET_OMS
     }
 
     private fun lesUtvidetOms(fil: String): UtvidetOmstillingsstoenad {
