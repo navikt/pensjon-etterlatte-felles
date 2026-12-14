@@ -118,7 +118,8 @@ internal class InnsendtSoeknadTest {
 
         soeknad.situasjonenDinIDag.nySivilstand.svar.verdi shouldBe NySivilstandValg.NY_SAMBOER
         val samboer = soeknad.situasjonenDinIDag.nySivilstand.opplysning!!
-        samboer.foedselsnummer.svar.value shouldBe "13848599411"
+        samboer.foedselsnummer?.svar?.value shouldBe "13848599411"
+        samboer.foedselsdato shouldBe null
         samboer.fellesBarnEllertidligereGift.svar.verdi shouldBe JaNeiVetIkke.NEI
         samboer.inntekt shouldBe null
 
