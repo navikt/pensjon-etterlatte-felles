@@ -45,7 +45,7 @@ internal class NotifikasjonTest {
     }
 
     @Test
-    fun `Skal opprette notifikasjon til innsender ved innsending av utvidet omstillingsstoenad`() {
+    fun `Skal opprette notifikasjon til innsender ved innsending av forlenget omstillingsstoenad`() {
         val innsender =
             mapper.readTree(
                 this::class.java.getResource("omstillingsstoenad.json")!!.readText()
@@ -73,7 +73,7 @@ internal class NotifikasjonTest {
 
         val melding = mockKafkaProducer.history().single()
         val varsel = mapper.readValue<OpprettVarsel>(melding.value())
-        val forventetTekst = "Vi har mottatt søknaden din om utvidet omstillingsstønad"
+        val forventetTekst = "Vi har mottatt søknaden din om forlengelse av omstillingsstønad"
         assertEquals(forventetTekst, varsel.tekster.single().tekst)
         assertEquals(foedselsnummer, varsel.ident)
         assertEquals(varsel.varselId, melding.key())
