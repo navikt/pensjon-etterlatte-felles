@@ -9,7 +9,7 @@ http://localhost:8081/api/v1/genpdf/eypdfgen/omstillingsstoenad_v1
 
 http://localhost:8081/api/v1/genpdf/eypdfgen/barnepensjon_v2
 
-http://localhost:8081/api/v1/genpdf/eypdfgen/utvidet_omstillingsstoenad_v1
+http://localhost:8081/api/v1/genpdf/eypdfgen/forlenget_omstillingsstoenad_v1
 
 Templatene vil bruke flettedata fra json-fil med samme navn som template i `data/eypdfgen`
 

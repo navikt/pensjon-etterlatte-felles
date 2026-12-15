@@ -11,7 +11,7 @@ data class Soeknad(
     enum class Type {
         BARNEPENSJON,
         OMSTILLINGSSTOENAD,
-        UTVIDET_OMSTILLINGSSTOENAD
+        FORLENGET_OMSTILLINGSSTOENAD
     }
 }
 

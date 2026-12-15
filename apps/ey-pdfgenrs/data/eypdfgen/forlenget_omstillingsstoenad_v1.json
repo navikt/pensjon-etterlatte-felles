@@ -1,6 +1,6 @@
 {
-  "type": "UTVIDET_OMSTILLINGSSTOENAD",
-  "template": "utvidet_omstillingsstoenad_v1",
+  "type": "FORLENGET_OMSTILLINGSSTOENAD",
+  "template": "forlenget_omstillingsstoenad_v1",
   "imageTag": "lokal-test",
   "spraak": "nb",
   "versjon": "1",

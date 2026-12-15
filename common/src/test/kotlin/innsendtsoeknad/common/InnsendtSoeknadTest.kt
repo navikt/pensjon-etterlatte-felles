@@ -9,16 +9,18 @@ import no.nav.etterlatte.libs.common.innsendtsoeknad.ForventetInntektTilNesteAar
 import no.nav.etterlatte.libs.common.innsendtsoeknad.StudieformType
 import no.nav.etterlatte.libs.common.innsendtsoeknad.barnepensjon.Barnepensjon
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Behandlingsnummer
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.GjenlevendeForlengetOMS
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.InnsendtSoeknad
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.JaNeiVetIkke
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Person
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.PersonType
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadRequest
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadType
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.ForlengetOmstillingsstoenad
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.NySivilstandValg
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.TiltakOmfangType
+import no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad.UtdanningOgTiltakValg
 import no.nav.etterlatte.libs.common.innsendtsoeknad.omstillingsstoenad.Omstillingsstoenad
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.NySivilstandValg
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.TiltakOmfangType
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.UtdanningOgTiltakValg
-import no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad.UtvidetOmstillingsstoenad
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import tools.jackson.module.kotlin.jacksonObjectMapper
@@ -75,10 +77,10 @@ internal class InnsendtSoeknadTest {
     fun `Deserialisering av utvidet omstillingsstoenad med utdanning`() {
         val soeknad = lesUtvidetOms("/soeknad/utvidet_omstillingsstoenad.json")
 
-        soeknad.type shouldBe SoeknadType.UTVIDET_OMSTILLINGSSTOENAD
+        soeknad.type shouldBe SoeknadType.FORLENGET_OMSTILLINGSSTOENAD
         soeknad.type.behandlingsnummer shouldBe Behandlingsnummer.OMSTILLINGSSTOENAD
-        soeknad.template() shouldBe "utvidet_omstillingsstoenad_v1"
-        soeknad.soeker.type shouldBe PersonType.GJENLEVENDE_UTVIDET_OMS
+        soeknad.template() shouldBe "forlenget_omstillingsstoenad_v1"
+        soeknad.soeker.type shouldBe PersonType.GJENLEVENDE_FORLENGET_OMS
         soeknad.utbetalingsInformasjon shouldBe null
 
         soeknad.situasjonenDinIDag.nySivilstand.svar.verdi shouldBe NySivilstandValg.INGEN_AV_DELENE
@@ -152,7 +154,7 @@ internal class InnsendtSoeknadTest {
         val serialisert = mapper.writeValueAsString(soeknad)
         serialisert shouldContain "\"inntektNesteAar\""
         val request = mapper.readValue<SoeknadRequest>("""{"soeknader":[$serialisert]}""")
-        val resultat = request.soeknader.single().shouldBeInstanceOf<UtvidetOmstillingsstoenad>()
+        val resultat = request.soeknader.single().shouldBeInstanceOf<ForlengetOmstillingsstoenad>()
 
         resultat shouldBe soeknad
         resultat.inntekt.arbeidsinntekt!!.svar.innhold shouldBe "120000"
@@ -160,7 +162,7 @@ internal class InnsendtSoeknadTest {
         resultat.inntektNesteAar!!.andreInntekter!!.valg!!.svar.verdi shouldBe JaNeiVetIkke.JA
         resultat.inntektNesteAar!!.noeSomKanPaavirkeInntekten!!.grunnTilPaavirkelseAvInntekt!!.svar.verdi shouldBe
             EndringAvInntektGrunnType.ANNEN_GRUNN
-        resultat.template() shouldBe "utvidet_omstillingsstoenad_v1"
+        resultat.template() shouldBe "forlenget_omstillingsstoenad_v1"
     }
 
     @Test
@@ -181,15 +183,29 @@ internal class InnsendtSoeknadTest {
             val original = lesUtvidetOms(fil)
 
             val serialisert = mapper.writeValueAsString(original)
-            serialisert shouldContain "\"template\":\"utvidet_omstillingsstoenad_v1\""
+            serialisert shouldContain "\"type\":\"FORLENGET_OMSTILLINGSSTOENAD\""
+            serialisert shouldContain "\"type\":\"GJENLEVENDE_FORLENGET_OMS\""
+            serialisert shouldContain "\"template\":\"forlenget_omstillingsstoenad_v1\""
 
             val request = mapper.readValue<SoeknadRequest>("""{"soeknader":[$serialisert]}""")
             request.soeknader.single() shouldBe original
         }
     }
 
-    private fun lesUtvidetOms(fil: String): UtvidetOmstillingsstoenad {
+    @Test
+    fun `Soeker for forlenget OMS kan leses som Person`() {
+        val original = lesUtvidetOms("/soeknad/utvidet_omstillingsstoenad.json").soeker
+
+        val serialisert = mapper.writeValueAsString(original)
+        serialisert shouldContain "\"type\":\"GJENLEVENDE_FORLENGET_OMS\""
+
+        val person = mapper.readValue<Person>(serialisert).shouldBeInstanceOf<GjenlevendeForlengetOMS>()
+        person shouldBe original
+        person.type shouldBe PersonType.GJENLEVENDE_FORLENGET_OMS
+    }
+
+    private fun lesUtvidetOms(fil: String): ForlengetOmstillingsstoenad {
         val json = javaClass.getResource(fil)!!.readText()
-        return mapper.readValue<InnsendtSoeknad>(json).shouldBeInstanceOf<UtvidetOmstillingsstoenad>()
+        return mapper.readValue<InnsendtSoeknad>(json).shouldBeInstanceOf<ForlengetOmstillingsstoenad>()
     }
 }

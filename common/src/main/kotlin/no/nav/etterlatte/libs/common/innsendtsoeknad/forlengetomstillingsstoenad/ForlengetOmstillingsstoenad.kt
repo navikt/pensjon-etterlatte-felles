@@ -1,4 +1,4 @@
-package no.nav.etterlatte.libs.common.innsendtsoeknad.utvidetomstillingsstoenad
+package no.nav.etterlatte.libs.common.innsendtsoeknad.forlengetomstillingsstoenad
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import no.nav.etterlatte.libs.common.innsendtsoeknad.BankkontoType
@@ -11,7 +11,7 @@ import no.nav.etterlatte.libs.common.innsendtsoeknad.common.BetingetOpplysning
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.DatoSvar
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.EnumSvar
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.FritekstSvar
-import no.nav.etterlatte.libs.common.innsendtsoeknad.common.GjenlevendeUtvidetOMS
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.GjenlevendeForlengetOMS
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.ImageTag
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Innsender
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.InnsendtSoeknad
@@ -22,12 +22,12 @@ import no.nav.etterlatte.libs.common.innsendtsoeknad.common.SoeknadType
 import java.time.LocalDateTime
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class UtvidetOmstillingsstoenad(
+data class ForlengetOmstillingsstoenad(
     override val imageTag: ImageTag,
     override val spraak: Spraak,
     override val innsender: Innsender,
     override val harSamtykket: Opplysning<Boolean>,
-    override val soeker: GjenlevendeUtvidetOMS,
+    override val soeker: GjenlevendeForlengetOMS,
     val situasjonenDinIDag: SituasjonenDinIDag,
     val utdanningOgTiltak: UtdanningOgTiltak,
     val inntekt: ForventetInntektIAar,
@@ -36,7 +36,7 @@ data class UtvidetOmstillingsstoenad(
     val inntektNesteAar: ForventetInntektTilNesteAar? = null,
 ) : InnsendtSoeknad {
     override val versjon = "1"
-    override val type: SoeknadType = SoeknadType.UTVIDET_OMSTILLINGSSTOENAD
+    override val type: SoeknadType = SoeknadType.FORLENGET_OMSTILLINGSSTOENAD
 }
 
 data class SituasjonenDinIDag(
@@ -47,14 +47,14 @@ enum class NySivilstandValg { NY_SAMBOER, GIFTET_PAA_NYTT, INGEN_AV_DELENE }
 
 data class UtdanningOgTiltak(
     val aktivitet: Opplysning<EnumSvar<UtdanningOgTiltakValg>>,
-    val utdanning: UtdanningUtvidetOMS? = null,
+    val utdanning: UtdanningForlengetOMS? = null,
     val arbeidsrettetTiltak: ArbeidsrettetTiltak? = null,
     val aktivitetsplan: Opplysning<EnumSvar<JaNeiVetIkke>>? = null,
 )
 
 enum class UtdanningOgTiltakValg { UTDANNING, ARBEIDSRETTET_TILTAK, INGEN }
 
-data class UtdanningUtvidetOMS(
+data class UtdanningForlengetOMS(
     val studiested: Opplysning<FritekstSvar>,
     val studie: Opplysning<FritekstSvar>,
     val startDato: Opplysning<DatoSvar>,
