@@ -6,9 +6,11 @@ import io.kotest.matchers.shouldNotBe
 import java.time.LocalDate
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Avdoed
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Barn
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.EnumSvar
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.JaNeiVetIkke
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Opplysning
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Person
+import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Samboer
 import no.nav.etterlatte.libs.common.innsendtsoeknad.common.Verge
 import no.nav.etterlatte.libs.common.person.Foedselsnummer
 import org.junit.jupiter.api.Test
@@ -123,6 +125,40 @@ internal class PersonerTest {
 
         shouldThrow<Exception> {
             mapper.readValue(avdoedUtenFdatoJson, jacksonTypeRef<Person>())
+        }
+    }
+
+    @Test
+    fun `Deserialisering av samboer med fødselsdato og uten fødselsnummer`() {
+        val samboerJson =
+            """
+            {
+                "type": "SAMBOER",
+                "fornavn": {"svar": "Fornavn"},
+                "etternavn": {"svar": "Etternavn"},
+                "foedselsnummer": null,
+                "foedselsdato": {"spoersmaal": "Fødselsdato", "svar": "1982-09-16"},
+                "fellesBarnEllertidligereGift": {"svar": {"verdi": "NEI", "innhold": "Nei"}},
+                "inntekt": null
+            }
+            """.trimIndent()
+
+        val samboer = mapper.readValue(samboerJson, jacksonTypeRef<Person>())
+
+        (samboer is Samboer) shouldBe true
+        samboer.foedselsnummer shouldBe null
+        samboer.foedselsdato?.svar shouldBe LocalDate.of(1982, 9, 16)
+    }
+
+    @Test
+    fun `Samboer må ha fødselsnummer eller fødselsdato`() {
+        shouldThrow<IllegalStateException> {
+            Samboer(
+                fornavn = Opplysning("Fornavn"),
+                etternavn = Opplysning("Etternavn"),
+                fellesBarnEllertidligereGift = Opplysning(EnumSvar(JaNeiVetIkke.NEI, "Nei")),
+                inntekt = null,
+            )
         }
     }
 }

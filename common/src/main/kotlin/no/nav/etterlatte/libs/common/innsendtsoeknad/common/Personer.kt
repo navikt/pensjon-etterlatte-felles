@@ -200,11 +200,17 @@ data class Verge(
 data class Samboer(
     override val fornavn: Opplysning<String>,
     override val etternavn: Opplysning<String>,
-    override val foedselsnummer: Opplysning<Foedselsnummer>,
+    override val foedselsnummer: Opplysning<Foedselsnummer>? = null,
     override val foedselsdato: Opplysning<LocalDate>? = null,
 
     val fellesBarnEllertidligereGift: Opplysning<EnumSvar<JaNeiVetIkke>>,
     val inntekt: BetingetOpplysning<EnumSvar<JaNeiVetIkke>, SamboerInntekt?>?,
 ) : Person {
     override val type = PersonType.SAMBOER
+
+    init {
+        check (foedselsdato != null || foedselsnummer != null) {
+            "Kan ikke opprette samboer uten verken fødselsnummer eller fødselsdato"
+        }
+    }
 }
