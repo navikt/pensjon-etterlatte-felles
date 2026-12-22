@@ -6,13 +6,13 @@ const blocks = [
         "type": "section",
         "text": {
             "type": "mrkdwn",
-            "text": ":zoom-icon: Hjemme / Zoom"
+            "text": ":working-from-home: Hjemme / Digitalt"
         },
         "accessory": {
             "type": "button",
             "text": {
                 "type": "plain_text",
-                "text": ":zoom-icon:",
+                "text": ":working-from-home:",
                 "emoji": true
             },
             "value": "home",
