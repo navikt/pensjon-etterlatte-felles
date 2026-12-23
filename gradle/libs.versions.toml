@@ -32,7 +32,7 @@ ktor-serverTests = { module = "io.ktor:ktor-server-test-host", version.ref = "kt
 jackson-modulekotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson-version" }
 
 #Kafka
-kafka-avro-serializer = { module = "io.confluent:kafka-avro-serializer", version = "8.2.0"}
+kafka-avro-serializer = { module = "io.confluent:kafka-avro-serializer", version = "8.4.1"}
 commons-compress = { module = "org.apache.commons:commons-compress", version = "1.28.0" }
 
 #Jupiter
