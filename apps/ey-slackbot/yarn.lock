@@ -2,16 +2,16 @@
 # yarn lockfile v1
 
 
-"@slack/bolt@^5.1.0":
-  version "5.1.0"
-  resolved "https://registry.yarnpkg.com/@slack/bolt/-/bolt-5.1.0.tgz#37ca9ef8ef9d4ba59a49fc2f033443e971c2cef6"
-  integrity sha512-lSQzEs/OMDVIbTVb+ZXZa7zsYGvnB1d58CnK55vdYdVeSmHMON1RjSgPf3lGUE9lYhNTUIjbFCrCrsJ1j5SAUA==
+"@slack/bolt@^5.2.1":
+  version "5.2.1"
+  resolved "https://registry.yarnpkg.com/@slack/bolt/-/bolt-5.2.1.tgz#3806ad85cfb67091dbcf5afbb01cdab3310a3319"
+  integrity sha512-tsm7AUvEk2FZi0l259Gu1BB6DOFS6XGQhRyvUEj7Ui15/aiRIW/pbe66ck6e4UcGnq2aNZ7vnWlu4fmQdYAMfA==
   dependencies:
     "@slack/logger" "^5.0.0"
-    "@slack/oauth" "^4.0.0"
-    "@slack/socket-mode" "^3.0.1"
-    "@slack/types" "^3.1.0"
-    "@slack/web-api" "^8.1.1"
+    "@slack/oauth" "^4.0.2"
+    "@slack/socket-mode" "^3.2.0"
+    "@slack/types" "^3.5.0"
+    "@slack/web-api" "^8.9.0"
     express "^5.0.0"
     path-to-regexp "^8.1.0"
     raw-body "^3"
@@ -24,39 +24,39 @@
   dependencies:
     "@types/node" ">=20"
 
-"@slack/oauth@^4.0.0":
-  version "4.0.0"
-  resolved "https://registry.yarnpkg.com/@slack/oauth/-/oauth-4.0.0.tgz#35fcf97feafce8688869d7ff89e7c60cf0ce9bb3"
-  integrity sha512-Aqs5bGghT+VtNcdwVOQy7CcyCfDNd9YYnZsCRukIF9p1Mxuq4uL+BjqlWQB0SeS4wzrLzePPgvj8JDuQil+ezA==
+"@slack/oauth@^4.0.2":
+  version "4.0.3"
+  resolved "https://registry.yarnpkg.com/@slack/oauth/-/oauth-4.0.3.tgz#fd512a625e07207a9eb2cfd5df03368a27de5aad"
+  integrity sha512-f02W3BruFqvmeStO1syveyBQ5e9MyOyc63oemsNMpkgsxL1suzvsItI9q48fOGEeIIr6pl74AacWmtGBJeBGNA==
   dependencies:
     "@slack/logger" "^5.0.0"
-    "@slack/web-api" "^8.0.0"
+    "@slack/web-api" "^8.10.0"
     "@types/jsonwebtoken" "^9"
     "@types/node" ">=20"
     jsonwebtoken "^9"
 
-"@slack/socket-mode@^3.0.1":
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/@slack/socket-mode/-/socket-mode-3.1.0.tgz#51ddd63d50e420e63420e6524f5940c9b15ea9a3"
-  integrity sha512-F9T+FKbtsYRKV23X8l6WW1fx7ncqsMufg+HLA4ffHf/MvZSCvPunFw576ekmY0Q03kgTAIByTKDJxnM+wn1okg==
+"@slack/socket-mode@^3.2.0":
+  version "3.2.1"
+  resolved "https://registry.yarnpkg.com/@slack/socket-mode/-/socket-mode-3.2.1.tgz#fe2e66cf32276e5072912927dcd699c67b75540d"
+  integrity sha512-SGCIvBiDGZI/iwrV3qkL5qnbcpq9aO1/JcutUYCVxNPBYXG+XAodVnoTldtSP53e8c/5/is+XJaJjrgWc8qLsw==
   dependencies:
     "@slack/logger" "^5.0.0"
-    "@slack/web-api" "^8.2.0"
+    "@slack/web-api" "^8.10.0"
     "@types/node" ">=20"
     eventemitter3 "^5"
 
-"@slack/types@^3.1.0", "@slack/types@^3.2.0":
-  version "3.2.0"
-  resolved "https://registry.yarnpkg.com/@slack/types/-/types-3.2.0.tgz#fc0769fce41fb538abc40b3a787b6e7effef7918"
-  integrity sha512-IN4gdtlzQt8UJoj+1v+qAHeR4TxHO0KMlIs841SFfDQAcFFnsrWaGsEAE4goxVt8O/JOAFaGGdrFTzhNBop/Fg==
+"@slack/types@^3.5.0", "@slack/types@^3.6.0":
+  version "3.6.0"
+  resolved "https://registry.yarnpkg.com/@slack/types/-/types-3.6.0.tgz#4c60cc6db5e70a76c22c9e268da212f256bdb61e"
+  integrity sha512-6It3maxpJFEwTyAJV8JN1ndz8egTo/p94+GnMvUB6v1g3oA872TUUDzyHg9u277F2819szodSpmXpNHeOYmwsA==
 
-"@slack/web-api@^8.0.0", "@slack/web-api@^8.1.1", "@slack/web-api@^8.2.0":
-  version "8.2.0"
-  resolved "https://registry.yarnpkg.com/@slack/web-api/-/web-api-8.2.0.tgz#a84f9a34aae73a57c51f6fa7ac543112c60f5c01"
-  integrity sha512-bIW8/8BLD/HLuHLIA2LfA7AhSokzui4swCbMJuwoRJxn/kzHVla6YEKLvN1nCFHK/DfX7g+4Wj3ess/ZSh/tWQ==
+"@slack/web-api@^8.10.0", "@slack/web-api@^8.9.0":
+  version "8.10.0"
+  resolved "https://registry.yarnpkg.com/@slack/web-api/-/web-api-8.10.0.tgz#ac560420ba784169f870fc284ff95ce393b1ed62"
+  integrity sha512-MuLiYxql02pbyaT60/DQVAklY/TMh9vifprFzTeWkv2gDqoECEzkf1FvWRIDqcPFUU8TyHeQgZyglnxrpBp6QA==
   dependencies:
     "@slack/logger" "^5.0.0"
-    "@slack/types" "^3.2.0"
+    "@slack/types" "^3.6.0"
     "@types/node" ">=20"
     "@types/retry" "0.12.5"
     eventemitter3 "^5.0.1"
